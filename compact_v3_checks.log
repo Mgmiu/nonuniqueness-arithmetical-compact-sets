@@ -1,0 +1,39 @@
+C9BEF2EF812A3E9F115495DA84BAA65BFCD19C9E5C43FB54402BAAE27F661326  CompactAudit.lean
+BF17CCAA1694B9D20D50DACB4945D282BCD20645E39E1BEF0F7CF4491B0275A3  check_compact_v3.py
+E313DD5E0DE1AECF6AC4138E08760E314A0023F5503626DAC3CC46F8178DAE7D  compact_v3.tex
+99BBC32F7B3B03A9F781401A23F0257313EBDB3645BEB5C7DD386E7AB88A82CC  compact_v3.pdf
+8276ADD2A5DCD474D0C9ED270C10F0244EDD343AD7D26D896F25D82109CD7536  compact_v3_zh.md
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+lean -DwarningAsError=true CompactAudit.lean
+'CompactAudit.modelWitness' depends on axioms: [propext, Quot.sound]
+'CompactAudit.successorWitness' depends on axioms: [propext, Quot.sound]
+'CompactAudit.stableOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactAudit.stableShift' depends on axioms: [propext, Quot.sound]
+'CompactAudit.oneLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactAudit.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactAudit.stableExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactAudit.uniqueStable' depends on axioms: [propext, Quot.sound]
+'CompactAudit.eventual' depends on axioms: [propext, Quot.sound]
+'CompactAudit.stableCriterion' depends on axioms: [propext, Quot.sound]
+'CompactAudit.stableProduct' depends on axioms: [propext, Quot.sound]
+'CompactAudit.squeeze' depends on axioms: [propext, Quot.sound]
+'CompactAudit.pruning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactAudit.arithmeticSummary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactAudit.max_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactAudit.separation' depends on axioms: [propext, Quot.sound]
+'CompactAudit.localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactAudit.commonPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactAudit.samePoint' depends on axioms: [propext, Quot.sound]
+Lean exit 0
+Python 3.15.2
+python -I -B -S check_compact_v3.py
+Deletion identity: 21098 states across sizes 1,...,10
+empty costs agree up to 200000 top: 2, 16/9
+17 costs agree up to 200000 top: 2, 17/9, 16/9
+multiple costs agree up to 200000 top: 2, 53/27, 52/27, 17/9, 50/27, 49/27, 16/9
+higher-defect costs agree up to 200000 top: 2, 53/27, 52/27, 17/9, 50/27, 49/27, 16/9
+outside hypotheses costs agree up to 200000 top: 130321/59049, 19/9, 13718/6561, 2, 1444/729, 152/81, 109744/59049, 16/9
+Inclusion and largest difference: 32 models, 1024 ordered pairs.
+Strict denominator improvements tested: 339144
+Finite checks passed. Infinite statements require the proof.
+Python exit 0
