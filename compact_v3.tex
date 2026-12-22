@@ -1,0 +1,542 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor}
+\definecolor{ink}{HTML}{174965}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Nonuniqueness of arithmetical self-similar compact sets}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sd}{\mathbin{\triangle}}
+\newcommand{\subhead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cost}{\sigma}
+\newcommand{\wt}{\operatorname{wt}}
+\setlength{\parskip}{1.6pt}
+\widowpenalty=9000
+\clubpenalty=9000
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small\scshape Research draft for independent review / Revision 3}\\[8pt]
+{\LARGE\bfseries Nonuniqueness of arithmetical\\[3pt] self-similar compact sets}
+\end{center}
+\begin{abstract}
+Arias de Reyna asked whether an arithmetical compact set of ratio
+and module three is uniquely determined by its largest element being
+two. We construct a family of such sets ordered by inclusion exactly
+as the subsets of the positive integers. The family is homeomorphic
+to Cantor space in the Hausdorff metric. Within $(16/9,2)$ all its
+members have the same points, which can be prescribed as any finite
+set of triadic rationals. The construction uses products, successors
+and integer constants with assigned costs. Each cost bounds the region
+where the corresponding constant can change the compact set.
+\end{abstract}
+
+\section{The question and the result}
+Write $\N=\{1,2,\ldots\}$ and $\D=\{m/3^k:m\in\N,\ k\in\Z_{\ge0}\}$.
+All denominator exponents and finite iteration counts are integers.
+Let $K^{(u)}$ be the $u$th derived set, starting at $K^{(0)}=K$
+and taking accumulation points at each step. Enumerate sets in
+\emph{decreasing} numerical order, with indices starting at zero.
+
+We specialize \cite[Definitions 1--4]{AR} to ratio and module three.
+A nonempty compact $K\subset[0,\infty)$ must be well-ordered in this
+order and satisfy
+\[
+ 3K^{(3)}=K,\qquad K\setminus\{0\}=
+ \{m/3^k:m\in\N,\ 3\nmid m,\ k\ge\kappa(m)\}
+\]
+for nonnegative integer thresholds $\kappa(m)$ and integral $k$.
+Put $T_u=K^{(u)}\setminus K^{(u+1)}$. The stability gauge is
+$g(n)=3\ell+d-u$ when $n/3^\ell\in T_u$, with $g(1)=0$ fixing $d$.
+
+For $u\in\Z_{\ge0}$ and $\alpha<\omega^\omega$, write
+$T_{u+1}[\alpha]=n/3^k$ with $3\nmid n$. The final axiom requires
+the following sets to have finite symmetric difference.
+\begin{align}
+ &\{T_u[\omega\alpha+r]:r\in\Z_{\ge0}\}, \label{block}\\
+ &\left\{\frac{b(a3^r+1)}{3^{k+r}}:
+ a,b\in\N,\ ab=n,\ g(a)+g(b)=g(n),\ r\in\Z_{\ge0}\right\}. \label{model}
+\end{align}
+Arias de Reyna \cite[Section 4, p.~11]{AR} asks whether imposing
+$K[0]=2$ gives uniqueness. Our answer is negative.
+
+\begin{theorem}\label{main}
+Fix a finite $E\subseteq\D\cap(16/9,2)$. There exist arithmetical
+compact sets $K_I$ of ratio and module three, indexed by $I\subseteq\N$,
+with
+\[
+ K_I\cap[16/9,\infty)=\{16/9,2\}\cup E,\qquad
+ K_I\subseteq K_J\ \Longleftrightarrow\ I\subseteq J.
+\]
+There are points $t_i\in\D\cap(3^{-i},2\cdot3^{-i})$ with $t_i\in K_I$
+exactly when $i\in I$. If $I\ne J$, the largest point of $K_I\sd K_J$
+is $t_d$, where $d=\min(I\sd J)$ and $\sd$ denotes symmetric difference.
+\end{theorem}
+
+Two examples suffice to disprove uniqueness.
+Starting with $1$, allow multiplication and the successor operation.
+Alternatively, allow also the constant $17$ at cost eight. We will
+see that the second largest point changes from $16/9$ to $17/9$.
+Both models satisfy the same axioms. This answers the abstract
+question independently of whether the two specific sets compared in
+\cite[Section 4.2]{AR} coincide.
+
+\clearpage
+\section{Weighted constants and stable costs}
+The successor model is attributed to Altman in \cite[Section 4.2]{AR}.
+For small defects and bounded-defect representations in ordinary integer
+complexity see \cite{AZ,A}. The corresponding block formula appears in
+\cite[Theorem 5.3]{AA}. Other variants also change the permitted digits
+\cite{MO}. Here we assign individual costs to the constants and allow
+infinitely many, subject to a finiteness condition.
+
+\subhead{Expressions}
+Put $\eta=2-3\log_3 2$.
+Fix a finite or countable set $\G$ of pairs $(m,w)$ of positive integers.
+We require $m\ge6$ and
+\begin{equation}\label{loc}
+ w-3\log_3 m\ge\eta,\qquad
+ \#\{(m,w)\in\G:w-3\log_3m\le D\}<\infty\quad(D\in\R).
+\end{equation}
+Expressions are finite trees. A leaf is a $1$ at cost one or a
+constant $m$ at cost $w$ for $(m,w)\in\G$. The product of two
+expressions costs the sum of their costs. Taking the successor adds one
+to the cost. Repeated subexpressions are charged separately. Write
+$\wt(P)$ for the cost of $P$ and $F(n)$ for the minimum cost at value $n$.
+Successive increments ensure existence, since costs are positive integers.
+An expression $P$ of value $v$ has defect $\wt(P)-3\log_3 v$.
+
+Every expression has nonnegative defect. Products add defects. Values
+at most five cannot involve any extra constants, as all operations
+are nondecreasing along a path to the root. The minimum costs for
+$1,2,3,4,5$ are respectively $1,2,3,4,5$ by inspection. These values
+have nonnegative defects, and a successor with input $v\ge3$ increases
+defect by $1-3\log_3(1+1/v)>0$. This proves the claim by induction.
+\subhead{Stabilization}
+We have $F(3^h)=3h$ for $h\ge1$, by the defect bound and the product of
+$h$ threes. Since $F(3n)\le F(n)+3$, the integer sequence
+$F(3^h n)-3h$ is nonincreasing and bounded below by $3\log_3 n$.
+It is therefore eventually constant. Set
+\[
+ s(n)=\lim_{h\to\infty}(F(3^h n)-3h),\qquad
+ \cost(n/3^\ell)=s(n)-3\ell\quad(\ell\ge0).
+\]
+Then $s(1)=0$ and $s(3n)=s(n)+3$, so $\cost$ is well-defined on $\D$.
+It satisfies
+\begin{equation}\label{sub}
+ \cost(x)\ge3\log_3x,\quad
+ \cost(3x)=\cost(x)+3,\quad
+ \cost(xy)\le\cost(x)+\cost(y).
+\end{equation}
+For the last inequality multiply expressions attaining the eventual
+costs after sufficiently large shifts of the two factors.
+
+For $c\in\Z$ define
+\[
+ A_c=\{0\}\cup\{x\in\D:\cost(x)\le c\},\qquad K=A_2.
+\]
+We write $K(\G)$ when the constants need to be specified. For
+$x\in\D$ we have $F(3^\ell x)=3\ell+\cost(x)$ for all sufficiently
+large $\ell$. In particular,
+\begin{equation}\label{witness}
+ x\in A_c\quad\Longleftrightarrow\quad
+ F(3^\ell x)\le 3\ell+c \text{ for some }\ell\ge0
+ \text{ with }3^\ell x\in\N.
+\end{equation}
+The reverse implication follows by multiplying by further powers of
+three. Thus enlarging $\G$ can only enlarge $K(\G)$.
+
+\subhead{Accounting for defect}
+In an optimal expression, collapse each maximal subexpression of value
+at most five to a leaf. It has minimum cost at its value, since
+replacement by a cheaper expression would lower the total cost.
+Each remaining successor increases defect by at least
+$\lambda=1-3\log_3(6/5)$. We will use
+\begin{equation}\label{numerical}
+ \eta>1/10,\qquad
+ 4\eta<\min\{1,\ 5-3\log_3 5,\ \lambda\}.
+\end{equation}
+Indeed $3^{19}>2^{30}$, $2^{12}> \max(3^7,3^3 5^3)$ and
+$2^{12}5^3>3^7 6^3$. Every leaf other than a three contributes
+at least $\eta$. The leaf defects and successor increments sum to the
+total defect, as all intermediate terms cancel. Thus the number of such leaves plus the number of
+remaining successors is at most the defect divided by $\eta$.
+
+\clearpage
+\section{Limits of normalized expressions}
+Blanchi \cite[Section 1]{B} uses a related deletion argument for
+addition chains. Here a loss of one unit forces a factorization.
+
+\begin{lemma}\label{limit}
+Let $x_i$ be distinct positive points of $A_c$ converging to $y>0$.
+Then $y\in\D$, $\cost(y)\le c-1$, and some subsequence lies above $y$.
+If $\cost(y)=c-1$ and $y=n/3^k$ with $3\nmid n$ and $k\ge0$,
+then on a further subsequence
+\[
+ x_i=\frac{b(a3^{r_i}+1)}{3^{k+r_i}},\qquad
+ ab=n,\qquad s(a)+s(b)=s(n),\qquad r_i\longrightarrow\infty
+\]
+for fixed $a,b\in\N$ and nonnegative integers $r_i$.
+\end{lemma}
+\begin{proof}
+Choose optimal expressions $P_i$ of value $m_i=3^{\ell_i}x_i$
+with $\ell_i\to\infty$ and cost $3\ell_i+\cost(x_i)$.
+Their defects are bounded by $c-3\log_3 x_i$, uniformly bounded above.
+
+Collapse the small subexpressions as in Section 2. The numbers of
+remaining successors and leaves other than threes are bounded. Only
+finitely many leaf labels occur, since every extra constant contributes
+its own defect and \eqref{loc} applies.
+
+Flatten each product. The expression is a product of leaves and
+successor expressions, and the same description applies to each
+successor input. Group threes into $3^e$ at each product, using
+$e=0$ for an absent factor at zero cost. There is one such position
+at the root and one per successor. Thus only finitely many labelled
+trees occur if exponents are ignored. Pass to a subsequence with a
+fixed tree, then to one on which each exponent is constant or tends to
+infinity. This takes finitely many extractions.
+
+Mark each successor whose input tends to infinity, equivalently one
+whose input contains a diverging exponent. Delete all $q$ marked
+successors, replacing each by its input. The resulting expression $Q_i$
+costs exactly $q$ less. Its value is $M_i=C3^{e_i}$, where $e_i$ sums
+the diverging exponents and $C$ is a fixed positive integer, since
+every surviving successor has constant input.
+
+Write $v_{i,j}$ for the input to the $j$th marked successor in the
+\emph{original} expression. Even when marked successors are nested,
+\[
+ \frac{M_i}{m_i}=\prod_{j=1}^q\frac{v_{i,j}}{v_{i,j}+1}\longrightarrow1.
+\]
+Products multiply ratios, an unmarked successor has no
+marked descendant, and deleting a successor changes the ratio for its
+input from $v' /v$ to $v'/(v+1)$. Here $v'$ is the modified input.
+
+It follows that $C3^{e_i-\ell_i}\to y>0$. The integer
+$e_i-\ell_i$ must eventually be constant, so $M_i/3^{\ell_i}=y$
+eventually. If $q=0$, the original points would be eventually equal.
+Hence $q\ge1$, and positivity gives $x_i>y$. Moreover,
+\begin{equation}\label{drop}
+ \cost(y)\le \wt(Q_i)-3\ell_i=\cost(x_i)-q\le c-q .
+\end{equation}
+
+If $\cost(y)=c-1$ we must have $q=1$, with equality throughout
+\eqref{drop}. Any successor above the unique marked one would itself be
+marked. Consequently $P_i$ has value $B_i(A_i+1)$ and $Q_i$ has value
+$B_iA_i$, where $A_i\to\infty$ and $B_i$ is the product of all
+outside factors. For an empty product use value one at cost zero
+in this bookkeeping. Since $B_iA_i=n3^{\ell_i-k}$, after passing to
+a subsequence we have
+\[
+ A_i=a3^{r_i},\qquad B_i=b3^{t_i},\qquad ab=n,\qquad
+ r_i+t_i=\ell_i-k.
+\]
+There are finitely many factorizations of $n$, and $r_i\to\infty$.
+By \eqref{sub} and the costs of the two parts of $Q_i$,
+\[
+ s(n)\le s(a)+s(b)\le\wt(Q_i)-3(r_i+t_i)
+ =\cost(y)+3k=s(n).
+\]
+Normalizing $B_i(A_i+1)$ gives the stated formula.
+\end{proof}
+
+\clearpage
+\section{Verification of the axioms}
+We give a direct justification of the block indexing used below,
+corresponding to \cite[Propositions 1 and 4]{AR}.
+
+\begin{lemma}\label{partition}
+Suppose $S\subset[0,\infty)$ is compact and well-ordered in decreasing
+order, with $0\in S'$. For each $t\in S\setminus S'$ let $\pi(t)$ be
+the numerically largest point of $S'$ strictly below $t$. Then
+$\pi$ partitions $S\setminus S'$ into consecutive blocks, one for each
+$y\in S'\setminus S''$, in decreasing order of $y$. Each block has
+order type $\omega$ and tends to its index point $y$.
+\end{lemma}
+\begin{proof}
+Every accumulation point of a subset of $S$ is approached from above,
+since approach from below gives an infinite increasing sequence.
+The point $\pi(t)$ exists since $t>0$, $0\in S'$ and the order is a
+well-order. It cannot be in $S''$, since $S'$ has no points strictly
+between $\pi(t)$ and $t$.
+
+Conversely let $y\in S'\setminus S''$. It is isolated in $S'$ and
+approached from above by infinitely many points of $S$. All sufficiently
+close such points map to $y$. The map $\pi$ is nondecreasing in numerical
+order, so each fiber is consecutive. Let $x$ be its numerically largest
+element. For every $\varepsilon>0$ the fiber has only finitely many
+points in $[y+\varepsilon,x]$, since otherwise compactness would give
+a point of $S'$ in that interval. This is impossible by $\pi(x)=y$
+and $x\notin S'$. The fiber is infinite and every element has finitely
+many predecessors, proving both assertions.
+\end{proof}
+
+\begin{proposition}\label{axioms}
+For every $\G$ satisfying \eqref{loc}, the sets $A_c$ are compact and
+well-ordered in decreasing order, and $A_c'=A_{c-1}$. The set $A_2$
+satisfies Definitions 1--4 of \cite{AR} with ratio and module three
+and gauge $s$.
+\end{proposition}
+\begin{proof}
+\emph{Derived sets.} Each $A_c$ is contained in $[0,3^{c/3}]$. Lemma~\ref{limit}
+gives $A_c'\subseteq A_{c-1}\subseteq A_c$, hence compactness.
+A strictly increasing numerical sequence would converge to a positive
+limit from below, contrary to the same lemma. Thus every nonempty
+subset has a numerically largest element.
+
+Conversely, zero is a limit of the points $3^{-j}$ for large $j$.
+For positive $y\in A_{c-1}$, write $m=3^\ell y$ with
+$F(m)=3\ell+\cost(y)$ for all sufficiently large $\ell$.
+The successors give
+\[
+ \cost(y+3^{-\ell})\le F(m+1)-3\ell\le\cost(y)+1\le c .
+\]
+This proves the reverse inclusion. In particular
+\[
+ 3K^{(3)}=3A_{-1}=A_2=K,\qquad
+ T_u=\{x\in\D:\cost(x)=2-u\}.
+\]
+For $3\nmid m$ the least allowed denominator exponent is
+$\kappa(m)=\lfloor s(m)/3\rfloor\ge0$, since $s(m)-3k\le2$
+is necessary and sufficient. A positive member in reduced form
+cannot require a negative exponent, as $3^{2/3}<3$.
+The layer formula gives $g(n)=s(n)$ with displacement $d=2$.
+
+\emph{Layer indices.} Apply Lemma~\ref{partition} to
+$S=A_{2-u}$ for every $u\ge0$. Each $T_u$ is nonempty, since $\cost$
+takes every integer value by multiplying $1,2,4$ by integral powers
+of three. Here $s(2)=2$ and $s(4)=4$ by \eqref{sub} and the elementary
+upper bounds. If $\theta_u$ is the order type of $T_u$, the lemma gives
+$\theta_u=\omega\theta_{u+1}$. Thus $\theta_u\ge\omega^m$ for every
+finite $m$, so $\theta_u\ge\omega^\omega$.
+
+For the opposite bound fix $\varepsilon>0$. The layers $T_v$ have no
+points at or above $\varepsilon$ for all sufficiently large $v$, by
+$A_{2-v}\subset[0,3^{(2-v)/3}]$. Let $\beta_v$ be the order type of
+$T_v\cap[\varepsilon,\infty)$. Blocks with limit at least $\varepsilon$ contribute in full.
+Once a block has limit below $\varepsilon$, all later blocks are
+below $\varepsilon$. Thus $\beta_v\le\omega(\beta_{v+1}+1)$.
+
+Downward induction from $\beta_v=0$
+for large $v$ gives $\beta_u<\omega^\omega$. Every point of $T_u$ belongs
+to such an initial segment, so $\theta_u=\omega^\omega$.
+
+\emph{Finite symmetric difference.} Fix $c=2-u$ and $y=T_{u+1}[\alpha]=n/3^k$. Thus
+$\cost(y)=c-1$. The fiber indexed by $y$ is exactly \eqref{block},
+since the $\alpha$ earlier blocks each have order type $\omega$.
+It decreases to $y$ and contains every point of $T_u$ strictly between
+$y$ and its first term.
+
+If infinitely many block elements were absent from \eqref{model},
+they would give a sequence contradicting Lemma~\ref{limit}. In the
+other direction, fix an admissible split $ab=n$. Choose $t\ge0$ with
+$F(b3^t)=s(b)+3t$. For all sufficiently large $r$,
+$F(a3^r)=s(a)+3r$. Consequently
+\[
+ z_r=\frac{b3^t(a3^r+1)}{3^{k+r+t}},\qquad
+ \cost(z_r)\le s(a)+s(b)+1-3k=c .
+\]
+Since $z_r\downarrow y$ strictly and $y\notin A_{c-2}=A_{c-1}'$,
+only finitely many $z_r$ lie in $A_{c-1}$. This argument uses
+$z_r=y+b/3^{k+r}$, so there are no repetitions for a fixed split.
+Eventually they belong to
+$T_u$ and lie strictly between $y$ and the first block element.
+There are only finitely many splits of $n$. This proves both required
+finiteness assertions.
+\end{proof}
+
+Call $m$ stable if $F(m)=s(m)$. By monotonicity this is equivalent to
+$F(3^j m)=F(m)+3j$ for all $j\ge0$. In the notation of
+\cite[Section 3]{AR} the closure description becomes
+\[
+ K=\overline{\{m/3^\ell:\ m\text{ stable},\ F(m)=3\ell+2,\ \ell\ge0\}} .
+\]
+Indeed the generating set equals $T_0$ by shifting to a stable
+representative. Each $T_{u+1}$ lies in the closure of $T_u$ by
+the block limit above. Every positive point lies in a finite layer,
+and zero is a limit of positive points. In particular the empty choice
+of $\G$ verifies the axioms for the successor construction of
+\cite[Section 4.2]{AR}.
+
+\section{Prescribing the points near two}
+Let $E$ be as in Theorem~\ref{main}. Define the finite system
+\[
+ \G_0=\{(m,3k+2):m/3^k\in E,\ m\in\N,\ k\ge0,\ 3\nmid m\}.
+\]
+For each pair let $z=m/3^k$.
+Here $k\ge2$, so $m\ge17$. Its defect $2-3\log_3 z$ lies strictly
+between $\eta$ and $4\eta$, as $2-3\log_3(16/9)=4\eta$.
+We may adjoin any further constants satisfying \eqref{loc} whose
+defects are at least $4\eta$.
+
+\begin{lemma}\label{top}
+For every such choice, $K\cap[16/9,\infty)=E\cup\{16/9,2\}$.
+\end{lemma}
+\begin{proof}
+All the indicated points are in $A_2$ by \eqref{witness}.
+In particular, four twos give $16$ at cost eight. Conversely take
+$x\in A_2$ with $x>16/9$. Since $(16/9)^3>3$, the integer
+$\cost(x)$ equals two. An optimal expression of value $3^\ell x$
+attaining this normalized cost has defect $2-3\log_3 x<4\eta$.
+By \eqref{numerical} no successor remains after collapsing the small
+subexpressions. Leaves of value one or five and all constants outside
+$\G_0$ are excluded by their defects. Split every four into two twos
+without changing the cost. We are left with threes, twos
+and constants from $\G_0$. Each factor other than three has defect
+at least $\eta$ and cost congruent to two modulo three. Their number
+$h$ therefore satisfies $0\le h<4$ and $2h\equiv2\pmod3$.
+Thus $h=1$. If the sole exceptional factor has cost $3k+2$,
+exactly $\ell-k$ threes remain by the cost identity. This gives
+two for the factor $2$ and the specified fraction for each added
+constant.
+\end{proof}
+
+For $\G=\varnothing$ the two largest points are $2$ and $16/9$.
+For $\G=\{(17,8)\}$ the first three are $2$, $17/9$ and $16/9$.
+This already disproves uniqueness. We next vary the set below the
+prescribed points.
+
+\clearpage
+\section{Independent choices and inclusion}
+For a pair $p=(m,w)$ put $R(p)=m3^{(2-w)/3}$. The next bound
+applies even when neither system of constants contains the other.
+
+\begin{lemma}\label{local}
+If $y\in K(\G)\setminus K(\mathcal H)$ for two systems satisfying
+\eqref{loc}, then $y\le R(p)$ for some $p\in\G\setminus\mathcal H$.
+\end{lemma}
+\begin{proof}
+We have $y>0$. Choose an optimal expression witnessing \eqref{witness}
+with $c=2$ for $\G$. It must use some $p=(m,w)$ unavailable in
+$\mathcal H$. Since $m\ge6$, this leaf survives the collapse of
+Section 2. Its defect is at most the total defect, giving
+\[
+ w-3\log_3m\le F_{\G}(3^\ell y)-3\ell-3\log_3 y
+ \le 2-3\log_3 y.
+\]
+Rearranging proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Start with the finite system $\G_0$ of Section 5. Suppose that
+$\G_{i-1}$ has been defined, with $i\ge1$. Choose
+\begin{equation}\label{select}
+ t_i=m_i/3^{\ell_i}\in
+ \bigl(\D\cap(3^{-i},2\cdot3^{-i})\bigr)\setminus K(\G_{i-1}),
+ \qquad m_i\ge6 .
+\end{equation}
+This is possible since $K(\G_{i-1})$ is closed and countable by
+Proposition~\ref{axioms}. Its complement in the interval contains an
+open interval, and $\D$ is dense. We can multiply numerator and
+denominator by three as needed. Put
+\[
+ p_i=(m_i,3\ell_i+2),\qquad \G_i=\G_{i-1}\cup\{p_i\}.
+\]
+Then $R(p_i)=t_i$, and the defect of $p_i$ is
+$2-3\log_3 t_i\in(3i+\eta,3i+2)$. These defects tend to infinity
+and exceed $4\eta$. Thus for every $I\subseteq\N$ the system
+\[
+ \G(I)=\G_0\cup\{p_i:i\in I\},\qquad K_I=K(\G(I))
+\]
+satisfies \eqref{loc}. Proposition~\ref{axioms} and Lemma~\ref{top}
+give the axioms and the specified intersection.
+
+If $i\in I$, the constant $p_i$ witnesses $t_i\in K_I$. If $i\notin I$
+and $t_i\in K_I$, then \eqref{select} and Lemma~\ref{local} applied to
+$\G(I)$ and $\G_{i-1}$ would give $t_i\le R(p_j)=t_j$ for some
+$j>i$. This contradicts strict decrease of the $t_i$. We have proved
+\begin{equation}\label{read}
+ t_i\in K_I\quad\Longleftrightarrow\quad i\in I.
+\end{equation}
+Consequently $K_I\subseteq K_J$ implies $I\subseteq J$. The converse
+is the monotonicity in \eqref{witness}.
+
+Finally let $d=\min(I\sd J)$. By \eqref{read}, $t_d\in K_I\sd K_J$.
+Each point of this difference is at most $t_j$ for some $j\in I\sd J$,
+by Lemma~\ref{local} in the appropriate direction. As $j\ge d$,
+the largest such point is exactly $t_d$.
+\end{proof}
+
+\begin{corollary}\label{cantor}
+For every prescribed $E$ as in Theorem~\ref{main} there are exactly
+$2^{\aleph_0}$ solutions. With the Hausdorff metric the family
+$\{K_I:I\subseteq\N\}$ is homeomorphic to Cantor space.
+For each $\varepsilon>0$ a subfamily of the same cardinality
+can be chosen to agree on $[\varepsilon,\infty)$.
+\end{corollary}
+\begin{proof}
+The upper bound follows from $K\subseteq\D\cup\{0\}$, and the lower
+bound from \eqref{read}. Identify $I$ with its indicator in $\{0,1\}^{\N}$
+with the product topology.
+If $I$ and $J$ agree on the first $r$ entries, their sets coincide
+above $t_{r+1}$. Every remaining point is within $t_{r+1}$ of the
+common point zero. Thus for the Hausdorff distance we have
+\[
+ d_{\mathrm H}(K_I,K_J)\le t_{r+1}<2\cdot3^{-(r+1)} .
+\]
+The map is a continuous injection from a compact space into a metric
+space, hence a homeomorphism onto its image. Fixing any finite
+initial segment still leaves continuum many choices. Take $r$ with
+$t_{r+1}<\varepsilon$.
+\end{proof}
+
+\section{An explicit choice of the points}
+For completeness, the following construction gives \eqref{select}
+without searching the complement of a compact set.
+Let $S(n)$ be the sum of the ternary digits of $n$. At stage $i$, put
+\[
+ B_i=\max\bigl(\{3\}\cup\{S(m):(m,w)\in\G_{i-1}\}\bigr),\qquad
+ k_i=B_i^{10(3i+2)},\quad
+ m_i=\frac{3^{k_i+1}-1}{2}.
+\]
+Set $\ell_i=k_i+i$. The ternary expansion of $m_i$ consists of $k_i+1$ ones, so
+$1<m_i/3^{k_i}<2$ and $t_i=m_i/3^{\ell_i}$ is in the required interval.
+
+Suppose $t_i\in K(\G_{i-1})$. An optimal expression for $3^L t_i$
+with $L\ge\ell_i$ sufficiently large has defect at most
+$2-3\log_3 t_i<3i+2$. After the collapse of Section 2 the total $h$
+of leaves other than threes and remaining successors satisfies $h<10(3i+2)$
+by \eqref{numerical}. Carries can only decrease digit sums, so
+$S(uv)\le S(u)S(v)$ and $S(v+1)\le2S(v)$ for $u,v\ge1$.
+A three has digit sum one, and all other leaves have digit sum at
+most $B_i$. Induction over the tree gives the contradiction
+\[
+ k_i+1=S(m_i)=S(3^L t_i)\le B_i^h<B_i^{10(3i+2)}=k_i .
+\]
+This verifies \eqref{select} at every stage.
+
+\begin{thebibliography}{9}
+\bibitem{A} H. Altman, \emph{Integer complexity: Representing numbers
+of bounded defect}, Theoret. Comput. Sci. \textbf{652} (2016), 64--85.
+\href{https://arxiv.org/abs/1603.06122}{arXiv:1603.06122}.
+\bibitem{AA}
+H. Altman and J. Arias de Reyna,
+\emph{Integer complexity: Stability and self-similarity},
+\href{https://arxiv.org/abs/2111.00671v6}{arXiv:2111.00671v6}.
+\bibitem{AZ} H. Altman and J. Zelinsky, \emph{Numbers with integer
+complexity close to the lower bound}, Integers \textbf{12} (2012).
+\href{https://arxiv.org/abs/1207.4841}{arXiv:1207.4841}.
+\bibitem{AR}
+J. Arias de Reyna,
+\emph{Arithmetical self-similar compact sets},
+\href{https://math.colgate.edu/~integers/y21/y21.pdf}{Integers
+\textbf{24} (2024), Paper A21}, 22 pp.
+\bibitem{B} L. Blanchi (contributor),
+\emph{Self-Similarity and Order Types of Addition Chain Defects},
+\href{https://hexagonmath.org/2612.03038v1}{Hexagon 2612.03038v1},
+December 2026. AI-generated preprint.
+\bibitem{MO} Vepir, \emph{Integer complexity generalization},
+\href{https://mathoverflow.net/questions/338650/integer-complexity-generalization}{MathOverflow question 338650} (2019).
+\end{thebibliography}
+\end{document}
