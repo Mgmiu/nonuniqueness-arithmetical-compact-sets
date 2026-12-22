@@ -4,7 +4,6 @@ message: "If you refer to this research draft, please cite it using the metadata
 authors:
   - family-names: Zhu
     given-names: Xiangpeng
-    affiliation: Beijing Institute of Technology
 repository-code: https://github.com/Mgmiu/nonuniqueness-arithmetical-compact-sets
 url: https://github.com/Mgmiu/nonuniqueness-arithmetical-compact-sets
 version: "3"
@@ -21,7 +20,6 @@ preferred-citation:
   authors:
     - family-names: Zhu
       given-names: Xiangpeng
-      affiliation: Beijing Institute of Technology
   year: 2026
-  notes: "Research draft, Revision 3, Beijing Institute of Technology"
+  notes: "Research draft, Revision 3"
   url: https://github.com/Mgmiu/nonuniqueness-arithmetical-compact-sets
