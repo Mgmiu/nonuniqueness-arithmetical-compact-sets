@@ -1,6 +1,6 @@
 # Preparation and verification
 
-This repository publishes Revision 3 and its verification files under the GitHub account Mgmiu. The author is Xiangpeng Zhu, Beijing Institute of Technology, matching the author's existing GitHub research note. The public PDF and source add this author and affiliation to the title block and author metadata. The mathematical text is unchanged from the reviewed snapshot. Editorial clarifications are recorded separately in ERRATA.md. The checksums in compact_v3_checks.log identify this public edition. The verification output is retained from the reviewed arithmetic code, which is unchanged.
+This repository contains Revision 3 and its verification files. Editorial clarifications are recorded separately in ERRATA.md. The checksums in compact_v3_checks.log identify the current public files. The mathematical text and verification code are unchanged from the reviewed snapshot.
 
 OpenAI ChatGPT and Codex substantially assisted with the research development, proof writing, exposition, literature comparisons, Lean formalization, Python tests, and repository preparation. The materials have not undergone independent peer review. Publication here does not certify correctness or priority.
 

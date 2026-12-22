@@ -1,7 +1,5 @@
 # Nonuniqueness of arithmetical self-similar compact sets
 
-**Xiangpeng Zhu** — Beijing Institute of Technology
-
 Research draft and reproducible verification materials, maintained by [Mgmiu](https://github.com/Mgmiu).
 
 The manuscript constructs a family of arithmetical compact sets of ratio and module three, all with largest element two. For every finite set of triadic rationals in (16/9, 2), the construction prescribes exactly those points in that interval. The family is indexed by subsets of the positive integers, and inclusion of compact sets agrees exactly with inclusion of the index sets.
@@ -18,7 +16,7 @@ This addresses the abstract uniqueness question in [Arias de Reyna, *Arithmetica
 | [compact_v3_checks.log](compact_v3_checks.log) | Recorded verification output and SHA-256 checksums |
 | [PROVENANCE.md](PROVENANCE.md) | Preparation history, verification scope, and related work |
 | [ERRATA.md](ERRATA.md) | Two editorial clarifications for Revision 3 |
-| [CITATION.cff](CITATION.cff) | Author, affiliation and citation metadata |
+| [CITATION.cff](CITATION.cff) | Citation metadata |
 
 The draft and supporting files were prepared with substantial assistance from OpenAI ChatGPT and Codex, including mathematical arguments, exposition, code, and review. Independent peer review has not been obtained. The accompanying Lean file verifies specific statements. The full manuscript, including its topology and ordinal arguments, has not been formalized. Public literature searches have not established exhaustive priority.
 
