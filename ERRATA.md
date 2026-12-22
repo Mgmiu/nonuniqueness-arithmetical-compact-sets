@@ -8,4 +8,4 @@ The final sentence of the abstract can be made more precise as follows.
 
 Both the value and the assigned cost enter this bound, which is already stated precisely in Lemma 6.
 
-These are editorial clarifications to the preserved manuscript. The accompanying source and PDF have not been regenerated.
+These are editorial clarifications to the mathematical text of Revision 3. The public source and PDF add the author's name and affiliation, with no changes to the mathematical text.

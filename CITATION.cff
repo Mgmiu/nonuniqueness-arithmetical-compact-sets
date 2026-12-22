@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Nonuniqueness of arithmetical self-similar compact sets"
+message: "If you refer to this research draft, please cite it using the metadata below."
+authors:
+  - family-names: Zhu
+    given-names: Xiangpeng
+    affiliation: Beijing Institute of Technology
+repository-code: https://github.com/Mgmiu/nonuniqueness-arithmetical-compact-sets
+url: https://github.com/Mgmiu/nonuniqueness-arithmetical-compact-sets
+version: "3"
+date-released: '2026-12-22'
+keywords:
+  - integer complexity
+  - arithmetical compact sets
+  - self-similarity
+  - stable complexity
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "Nonuniqueness of arithmetical self-similar compact sets"
+  authors:
+    - family-names: Zhu
+      given-names: Xiangpeng
+      affiliation: Beijing Institute of Technology
+  year: 2026
+  notes: "Research draft, Revision 3, Beijing Institute of Technology"
+  url: https://github.com/Mgmiu/nonuniqueness-arithmetical-compact-sets
