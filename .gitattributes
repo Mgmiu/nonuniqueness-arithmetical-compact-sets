@@ -1,0 +1,7 @@
+# Keep the bytes of the five audited files and their original log on all platforms.
+CompactAudit.lean text eol=lf
+check_compact_v3.py text eol=lf
+compact_v3.tex text eol=lf
+compact_v3.pdf binary
+compact_v3_zh.md -text
+compact_v3_checks.log -text
